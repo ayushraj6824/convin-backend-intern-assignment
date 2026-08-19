@@ -7,7 +7,6 @@ import (
 	"strings"
 	"testing"
 	"sync"
-	"time"
 
 	"github.com/convin/webhook-ingest/internal/testutil"
 )
@@ -159,7 +158,7 @@ func TestDuplicateDeliveryConcurrently(t *testing.T) {
 }
 
 func TestRecordingIsProcessed(t *testing.T) {
-	srv, st := testutil.NewServer(t)
+	srv, st, svc := testutil.NewServerWithService(t)
 	eventID, callID, accountID := testutil.IDs(t, st)
 	ctx := context.Background()
 
@@ -168,7 +167,7 @@ func TestRecordingIsProcessed(t *testing.T) {
 		t.Fatalf("got %d, want 200", resp.StatusCode)
 	}
 
-	time.Sleep(100 * time.Millisecond) // enough for recordingWork
+	svc.Wait()
 
 	var processed bool
 	row := st.Pool().QueryRow(ctx, `SELECT recording_processed FROM calls WHERE call_id = $1`, callID)
