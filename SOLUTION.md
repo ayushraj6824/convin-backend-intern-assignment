@@ -68,7 +68,8 @@ failures, and retries would complete the design.
 The duplicate-delivery tests now assert both the single event row and the
 single durable statistics increment, including concurrent deliveries. A store
 regression test verifies that recording processing reports an error when no
-call is updated. Existing tests for webhook validation, call persistence,
-recording completion, and cache behavior were retained.
+call is updated. The recording test explicitly waits on the service lifecycle
+before asserting completion. Existing tests for webhook validation, call
+persistence, and cache behavior were retained.
 
 The project was not run and the tests were not executed.
